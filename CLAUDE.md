@@ -2,7 +2,7 @@
 
 This file contains essential commands and setup information for Claude Code sessions.
 
-**Last Updated**: 2025-08-28 (Updated project structure)
+**Last Updated**: 2025-08-28 (Phase 1 Complete + Complete Styling Separation)
 
 ## Quick Start Commands
 
@@ -12,10 +12,10 @@ This file contains essential commands and setup information for Claude Code sess
 pnpm create next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias "@/*"
 
 # Install core dependencies
-pnpm add radix-ui @pandacss/dev
+pnpm add @pandacss/dev @radix-ui/react-slot @radix-ui/react-dialog @radix-ui/react-dropdown-menu @radix-ui/react-toast @radix-ui/react-form @radix-ui/react-icons @radix-ui/react-select
 
 # Initialize Panda CSS
-npx panda init --postcss
+pnpm panda init --postcss
 ```
 
 ### Development Commands
@@ -59,39 +59,41 @@ nextjs-styling-perf/
 ├── CLAUDE.md (this file)
 ├── src/
 │   └── app/
+│       ├── globals.css (shared base styles only - no frameworks)
+│       ├── layout.tsx (root layout)
+│       ├── page.tsx (comparison homepage)
 │       ├── css-modules/
+│       │   ├── globals.css (Tailwind + shared base)
+│       │   ├── layout.tsx (imports CSS Modules globals)
 │       │   ├── dashboard/
-│       │   │   ├── page.tsx
-│       │   │   └── page.module.css
+│       │   │   └── page.tsx ✅
 │       │   └── (components)/
-│       │       ├── Button/
-│       │       │   ├── Button.tsx
-│       │       │   └── Button.module.css
-│       │       └── Card/
-│       │           ├── Card.tsx
-│       │           └── Card.module.css
+│       │       ├── Button/ (ready for implementation)
+│       │       └── Card/ (ready for implementation)
 │       ├── panda-css/
+│       │   ├── globals.css (Panda layers + shared base)
+│       │   ├── layout.tsx (imports Panda globals)
 │       │   ├── dashboard/
-│       │   │   └── page.tsx
+│       │   │   └── page.tsx ✅
 │       │   └── (components)/
-│       │       ├── Button/
-│       │       │   └── Button.tsx
-│       │       └── Card/
-│       │           └── Card.tsx
+│       │       ├── Button/ (ready for implementation)
+│       │       └── Card/ (ready for implementation)
 │       └── (shared)/
 │           └── types/
-│               └── components.ts
-├── panda.config.ts
-├── performance-metrics/
-└── scripts/
-    └── benchmark.js
+│               └── components.ts ✅
+├── styled-system/ (generated Panda utilities)
+├── panda.config.ts ✅
+├── postcss.config.cjs ✅
+└── performance-metrics/ (ready for benchmarking)
 ```
 
 ## Package Versions (Latest as of 2025-08-28)
 
-- **Next.js**: Latest (via create-next-app)
-- **Panda CSS**: v1.0+ (stable release)
-- **Radix UI**: v1.4.3 (unified package)
+- **Next.js**: 15.5.2 (with Turbopack support)
+- **Panda CSS**: 1.2.0 (stable release)
+- **Radix UI**: Multiple packages v1.1.15 - v2.2.6
+- **React**: 19.1.0
+- **TypeScript**: 5.9.2
 - **Node.js**: 18.18+ required
 
 ## Configuration Files
@@ -153,11 +155,34 @@ pnpm add -D prettier @typescript-eslint/parser
 pnpm dev & # Note startup time
 # Test HMR speed by making changes
 
+# Kill dev server properly when done
+kill -9 $(lsof -ti :3000) 2>/dev/null || true
+
 # Production metrics  
 pnpm build # Note build time
 pnpm run analyze # Bundle size analysis
 pnpm run lighthouse # Performance scores
 ```
+
+## Styling Architecture
+
+### Complete Styling Separation ✅
+The project implements complete isolation between styling approaches:
+
+**Root Level** (`src/app/globals.css`):
+- Shared CSS custom properties only
+- No framework dependencies
+- Consistent theming variables
+
+**CSS Modules Route** (`src/app/css-modules/`):
+- `globals.css`: Imports Tailwind + shared base
+- `layout.tsx`: Imports CSS Modules globals
+- Components co-located with `.module.css` files
+
+**Panda CSS Route** (`src/app/panda-css/`):
+- `globals.css`: Panda layers + shared base
+- `layout.tsx`: Imports Panda globals
+- Components use Panda's CSS-in-JS API
 
 ## Common Commands & Troubleshooting
 
@@ -236,6 +261,9 @@ The project should include automated scripts to collect:
 - **TypeScript errors with Panda**: Check `panda.config.ts` configuration
 - **CSS Modules not working**: Verify `.module.css` naming convention and co-location with components
 - **Build failures**: Check for syntax errors in both style approaches
+- **Port conflicts**: Use `kill -9 $(lsof -ti :3000) 2>/dev/null || true` to kill dev server
+- **Styling conflicts**: Ensure proper globals.css isolation in each route
+- **Missing styles**: Check that layout.tsx imports the correct globals.css file
 
 ---
 
