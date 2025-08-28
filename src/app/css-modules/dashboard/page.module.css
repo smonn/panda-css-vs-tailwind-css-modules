@@ -1,0 +1,75 @@
+@reference "../globals.css";
+
+.container {
+  @apply p-8 min-h-screen;
+}
+
+.header {
+  @apply mb-8;
+}
+
+.headerTitle {
+  @apply text-2xl mb-4 font-semibold;
+}
+
+.backLink {
+  @apply text-blue-600 underline hover:text-blue-700;
+}
+
+.grid {
+  @apply grid gap-8 mb-12;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.buttonGroup {
+  @apply flex gap-4 flex-wrap mb-4;
+}
+
+.metric {
+  @apply mb-4;
+}
+
+.metricValue {
+  @apply text-2xl font-bold text-green-600;
+}
+
+.metricValueDefault {
+  @apply text-2xl font-bold;
+}
+
+.metricLabel {
+  @apply text-gray-600;
+}
+
+.activityList {
+  @apply space-y-0;
+}
+
+.activityItem {
+  @apply py-2 border-b border-gray-200 last:border-b-0;
+}
+
+.activityTitle {
+  @apply font-medium;
+}
+
+.activityTime {
+  @apply text-sm text-gray-600;
+}
+
+.performanceGrid {
+  @apply grid gap-8;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.performanceMetric {
+  @apply text-center;
+}
+
+.performanceValue {
+  @apply text-xl font-bold;
+}
+
+.performanceLabel {
+  @apply text-gray-600;
+}

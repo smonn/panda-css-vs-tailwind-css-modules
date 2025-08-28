@@ -1,0 +1,52 @@
+@reference "../../globals.css";
+
+.card {
+  @apply rounded-lg border border-gray-200 bg-white shadow-sm;
+}
+
+.default {
+  @apply border-gray-200;
+}
+
+.outlined {
+  @apply border-2 border-gray-300 shadow-none;
+}
+
+.elevated {
+  @apply shadow-lg border-gray-100;
+}
+
+.header {
+  @apply flex items-center justify-between p-6 pb-4;
+}
+
+.title {
+  @apply text-lg font-semibold text-gray-900;
+}
+
+.actions {
+  @apply flex items-center space-x-2;
+}
+
+.content {
+  @apply px-6 pb-6;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .card {
+    @apply bg-gray-800 border-gray-700;
+  }
+  
+  .outlined {
+    @apply border-gray-600;
+  }
+  
+  .elevated {
+    @apply border-gray-600;
+  }
+  
+  .title {
+    @apply text-gray-100;
+  }
+}
